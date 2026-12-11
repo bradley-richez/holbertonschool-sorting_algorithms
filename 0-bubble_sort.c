@@ -1,24 +1,30 @@
-#include <stdio.h>
 #include "sort.h"
 
-
-void swap(int *arr, int i, int j)
-{
-int temp = arr[i];
-arr[i] = arr[j];
-arr[j] = temp;
-}
-
+/**
+ * bubble_sort - Sorts an array of integers in ascending order
+ * using the Bubble sort algorithm.
+ * @array: Pointer to the array of integers to sort.
+ * @size: Size of the array.
+ */
 void bubble_sort(int *array, size_t size)
 {
-for (int i = 0; i < n - 1; i++)
-{
+	size_t i, j;
+	int temp;
 
+	if (array == NULL || size < 2)
+		return;
 
-for (int j = 0; j < n - i - 1; j++)
-{
-if (arr[j] > arr[j + 1])
-swap(arr, j, j + 1);
-}
-}
+	for (i = 0; i < size - 1; i++)
+	{
+		for (j = 0; j < size - 1 - i; j++)
+		{
+			if (array[j] > array[j + 1])
+			{
+				temp = array[j];
+				array[j] = array[j + 1];
+				array[j + 1] = temp;
+				print_array(array, size);
+			}
+		}
+	}
 }
